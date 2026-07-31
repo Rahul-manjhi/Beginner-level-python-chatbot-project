@@ -1,0 +1,7 @@
+pyttsx3
+SpeechRecognition
+pyaudio
+Flask
+google-genai
+
+# py -m pip install -r requirements.txt

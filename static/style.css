@@ -1,0 +1,210 @@
+
+:root {
+    --primary-color: #6200ea;
+    --bg-color: #121212;
+    --chat-bg: #1e1e1e;
+    --user-bubble: #6200ea;
+    --bot-bubble: #2c2c2c;
+    --text-color: #e0e0e0;
+    --typing-dot-color: #bb86fc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-container {
+    width: 450px;
+    height: 85vh;
+    background-color: var(--chat-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.chat-header {
+    padding: 20px;
+    background-color: #252525;
+    text-align: center;
+    border-bottom: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.bot-avatar {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.chat-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+#bot-status {
+    font-size: 0.8rem;
+    color: #00e676;
+    font-weight: 300;
+}
+
+#chatBox {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scroll-behavior: smooth;
+}
+
+#chatBox::-webkit-scrollbar {
+    width: 6px;
+}
+#chatBox::-webkit-scrollbar-thumb {
+    background-color: #424242;
+    border-radius: 3px;
+}
+
+.message {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-content {
+    max-width: 80%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message .message-content {
+    background-color: var(--user-bubble);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.bot-message {
+    justify-content: flex-start;
+}
+
+.bot-message .message-content {
+    background-color: var(--bot-bubble);
+    color: var(--text-color);
+    border-bottom-left-radius: 4px;
+}
+
+.typing-dots span {
+    display: inline-block;
+    animation: wave 1.3s infinite linear;
+    font-size: 1.5rem;
+    line-height: 0.1;
+    color: var(--typing-dot-color);
+    margin: 0 1px;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes wave {
+    0%, 60%, 100% { transform: initial; }
+    30% { transform: translateY(-5px); }
+}
+
+.input-area {
+    padding: 15px 20px;
+    background-color: #252525;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mic-btn, .send-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(98, 0, 234, 0.4);
+    flex-shrink: 0;
+}
+
+.mic-btn span, .send-btn span {
+    font-size: 1.2rem;
+    color: white;
+    pointer-events: none;
+}
+
+.mic-btn:hover, .send-btn:hover {
+    background-color: #7c4dff;
+    transform: scale(1.05);
+}
+
+.mic-btn.listening {
+    background-color: #d32f2f;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(211, 47, 47, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+}
+
+#textInput {
+    flex: 1;
+    background-color: #121212;
+    border: 1px solid #333;
+    border-radius: 25px;
+    padding: 12px 18px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#textInput:focus {
+    border-color: var(--primary-color);
+}
+
+@media (max-width: 500px) {
+    .chat-container {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+}
